@@ -1,0 +1,320 @@
+{% extends 'parent/base.html' %}
+{% load render_partial %}
+{% load static %}
+{% block content %}
+
+	<section>
+		<div class="container">
+			<div class="row">
+
+				<div class="col-sm-9 padding-right">
+					<div class="product-details"><!--product-details-->
+						<div class="col-sm-5">
+							<div class="view-product">
+								<img src="{{ obj.image.url }}" alt="" />
+								<h3>بزرگنمایـی</h3>
+							</div>
+                        {% if not galleries %}
+                        {% else %}
+							<div id="similar-product" class="carousel slide" data-ride="carousel">
+
+								  <!-- Wrapper for slides -->
+								    <div class="carousel-inner">
+                                        {% for galleries_group in galleries %}
+                                            <div class="item {{ forloop.first|yesno:'active,' }}">
+                                                {% for galleries_item in galleries_group %}
+                                                    <a href=""><img style="width: 85px;height: 85px" src="{{ galleries_item.image.url }}" alt="{{ galleries_item.title }}"></a>
+                                                {% endfor %}
+                                            </div>
+										{% endfor %}
+									</div>
+
+								  <!-- Controls -->
+								  <a class="right item-control" href="#similar-product" data-slide="next">
+									<i class="fa fa-angle-right"></i>
+								  </a>
+								  <a class="left item-control" href="#similar-product" data-slide="prev">
+									<i class="fa fa-angle-left"></i>
+								  </a>
+							</div>
+                        {% endif %}
+
+						</div>
+						<div class="col-sm-7">
+							<div class="product-information"><!--/product-information-->
+								<img src="{% static 'images/product-details/new.png' %}" class="newarrival" alt="" />
+								<div>
+									<h2>{{ obj.title }}</h2>
+									<p>شناسـه : {{ obj.id }}</p>
+								</div>
+								<div>
+									<span>
+										<span>قیمت : {{ obj.price }} تومان</span>
+									</span>
+									<span>
+                                        {% if have_order_detail == True %}
+                                            <div style="display: inline-flex">
+                                                <form class="ajax-form" method="post" action="{% url 'shop-order-url:remove_from_order' %}">
+                                                    {% csrf_token %}
+                                                    <input name="product_id" type="hidden" value="{{ obj.id }}">
+									    	        <input name="count" type="hidden" value="{{ order_detail.count }}" class="search_box"/>
+										            <button type="submit" class="btn btn-fefault cart return-button-">
+										        	    <i class="fa fa-shopping-cart"></i>
+                                                        حذف از سبد خرید
+									      	        </button>
+                                                </form>
+                                                <form class="ajax-form" style="margin-left: 10px" method="post" action="{% url 'shop-order-url:remove_from_order' %}">
+                                                    {% csrf_token %}
+                                                    <input name="product_id" type="hidden" value="{{ obj.id }}">
+                                                    <input name="count" type="hidden" value="1" class="search_box"/>
+										            <button type="submit" class="btn btn-fefault cart return-button-">-</button>
+                                                </form>
+                                                <h4 style="padding-left: 10px">تعداد:</h4>
+                                                <h4>{{ order_detail.count }}</h4>
+                                                <form class="ajax-form" method="post" action="{% url 'shop-order-url:add_new_order' %}">
+                                                    {% csrf_token %}
+                                                    <input name="product_id" type="hidden" value="{{ obj.id }}">
+									    	        <input name="count" type="hidden" value="1" class="search_box"/>
+										            <button type="submit" class="btn btn-fefault cart return-button-">+</button>
+                                                </form>
+                                            </div>
+                                        {% else %}
+                                            <form class="ajax-form" method="post" action="{% url 'shop-order-url:add_new_order' %}">
+                                                {% csrf_token %}
+                                                <label>تعداد :</label>
+                                                <input name="product_id" type="hidden" value="{{ obj.id }}">
+                                                <input name="count" type="text" value="1" class="search_box"/>
+                                                <button type="submit" class="btn btn-fefault cart return-button-">
+                                                    <i class="fa fa-shopping-cart"></i>
+                                                    افـزودن به سبـد خریـد
+                                                </button>
+                                            </form>
+                                        {% endif %}
+									</span>
+								</div>
+								<div>
+									<p><b>موجـودی :</b> در انبـار موجود می باشد</p>
+									<p><b>شرایـط :</b> جدیـد</p>
+									<p><b>برنـد :</b> برنـد </p>
+								</div>
+								<span  class="socials-share share">
+									<ul>
+										<a href="#">
+											<li>
+												<label>بلـه</label>
+												<img src="{% static 'images/product-details/Bale.png' %}"/>
+											</li>
+										</a>
+										<a href="#">
+											<li>
+												<label>سـروش</label>
+												<img src="{% static 'images/product-details/Soroush.png' %}"/>
+											</li>
+										</a>
+										<a href="#">
+											<li>
+												<label>اینستاگرام</label>
+												<img src="{% static 'images/product-details/Instagram.png' %}"/>
+											</li>
+										</a>
+										<li><img src="{% static 'images/product-details/rating.png' %}" alt="" /></li>
+									</ul>
+								</span>
+
+							</div><!--/product-information-->
+						</div>
+					</div><!--/product-details-->
+
+					<div class="category-tab shop-details-tab"><!--category-tab-->
+						<div class="col-sm-12">
+							<ul class="nav nav-tabs">
+								<li><a href="#details" data-toggle="tab">جزئیات</a></li>
+								<li><a href="#companyprofile" data-toggle="tab">درباره سازنده</a></li>
+								<li><a href="#tag" data-toggle="tab">برچسب</a></li>
+								<li class="active"><a href="#reviews" data-toggle="tab">نظرات (5)</a></li>
+							</ul>
+						</div>
+						<div class="tab-content">
+							<div class="tab-pane fade" id="details" >
+                                <div class="col-md-12">
+                                    <p>{{ obj.description }}</p>
+                                </div>
+							</div>
+
+							<div class="tab-pane fade" id="companyprofile" >
+								<div>
+                                    <h3>{{ obj.store.username }}</h3>
+                                    <h5>({{ obj.store.first_name }} {{ obj.store.last_name }}) - joined: {{ obj.store.date_joined }}</h5>
+                                    <p>{{ obj.store.email }}</p>
+
+                                </div>
+							</div>
+
+							<div class="tab-pane fade" id="tag" >
+                            <div style="">
+                                {% for tag in tags %}
+                                    <a href="{{ tag.get_absolute_url }}"><div style="
+                                        background-color: #999a9a;
+                                        display: inline-block;
+                                        justify-content: center;
+                                        align-items: center;
+                                        width: auto;
+                                        color: #ffffff;
+                                        border: none;
+                                        border-radius: 5px;
+                                        padding-left: 10px;
+                                        padding-right: 10px;
+                                        font-size: 12px;
+                                        margin: 2px;
+                                        cursor: pointer;
+                                        padding-top: 10px;
+                                    "><p>#{{ tag.slug }}</p></div></a>
+                                {% endfor %}
+                            </div>
+							</div>
+
+							<div class="tab-pane fade active in" id="reviews" >
+								<div class="col-sm-12">
+									<ul>
+										<li><a href=""><i class="fa fa-user"></i>مشتـری 1</a></li>
+										<li><a href=""><i class="fa fa-clock-o"></i>12:41 ب . ظ</a></li>
+										<li><a href=""><i class="fa fa-calendar-o"></i>29 تیـر 1397</a></li>
+									</ul>
+									<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده ازلورملورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد. کتابهای زیادی در شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی و فرهنگ پیشرو در زبان فارسی ایجاد کرد.</p>
+									<p><b>نظـر خود را بنویسیـد</b></p>
+
+									<form action="#">
+										<span>
+											<input type="text" placeholder="نام و نام خانوادگـی"/>
+											<input type="email" placeholder="آدرس ایمیـل"/>
+										</span>
+										<textarea name="" ></textarea>
+										<b>رتبـه : </b> <img src="{% static 'images/product-details/rating.png' %}" alt="" />
+										<button onclick="addToOrder()" type="button" class="btn btn-default pull-left">
+											ارسـال
+										</button>
+									</form>
+								</div>
+							</div>
+
+						</div>
+					</div><!--/category-tab-->
+
+                {% if not related_products %}
+                {% else %}
+					<div class="recommended_items"><!--recommended_items-->
+						<h2 class="title text-center">محصولات پیشنهادی</h2>
+						<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
+							<div class="carousel-inner">
+                                {% for recommended_list in related_products %}
+                                    <div class="item {{ forloop.first|yesno:'active,' }}">
+                                        {% for recommended in recommended_list %}
+                                        	{% include 'component/product_recommended_item.html' with recommended=recommended %}
+                                        {% endfor %}
+                                    </div>
+                                {% endfor %}
+							</div>
+							 <a class="left recommended-item-control" href="#recommended-item-carousel" data-slide="prev">
+								<i class="fa fa-angle-left"></i>
+							  </a>
+							  <a class="right recommended-item-control" href="#recommended-item-carousel" data-slide="next">
+								<i class="fa fa-angle-right"></i>
+							  </a>
+						</div>
+					</div><!--/recommended_items-->
+                {% endif %}
+			    </div>
+
+
+                {% render_partial 'shop_product.views.product_list_side_bar_partial' %}
+
+			</div>
+		</div>
+	</section>
+
+{% endblock %}
+{% block script %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.ajax-form').on('submit', function(event) {
+            event.preventDefault();
+
+            var $form = $(this);
+
+            $.ajax({
+                type: 'POST',
+                url: $form.attr('action'),
+                data: $form.serialize(),
+                success: function(data) {
+                    // Handle the success response for the specific form
+                    alert(data.message);
+                },
+                error: function() {
+                    // Handle the error response for the specific form
+                    alert('An error occurred');
+                }
+            });
+        });
+    });
+</script>
+{#    <button id="refresh-button" class="hidden"></button>#}
+{% comment %}<script>
+  $(document).ready(function () {
+    // Attach a click event to all buttons with the "refresh-button" class
+    $(document).on("click", ".refresh-button", function () {
+      // Find the closest ".content-to-refresh" element relative to the clicked button
+      var contentToRefresh = $(this).closest(".content-to-refresh");
+
+      // Use AJAX to fetch new content and update the identified element
+      $.ajax({
+        type: "GET",
+        url: window.location.href, // Fetch the same URL
+        success: function (data) {
+          // Replace the content of the identified element with the new data
+          contentToRefresh.html(data);
+        },
+      });
+    });
+  });
+</script>{% endcomment %}
+{% comment %}<script>
+  $(document).ready(function () {
+    // Attach a click event to the button with the "refresh-button" class
+    $(document).on("click", ".refresh-button", function () {
+      location.reload(); // Refresh the entire page
+    });
+  });
+</script>{% endcomment %}
+{% comment %}<script>
+  $(document).ready(function () {
+    // Attach a click event to the button with the "refresh-button" class
+    $(document).on("click", ".refresh-button", function () {
+      var randomQueryParam = "?_=" + new Date().getTime(); // Generate a random query parameter
+      location.href = window.location.href + randomQueryParam; // Append the query parameter to the URL
+    });
+  });
+</script>{% endcomment %}
+{#<script>#}
+{#  document.getElementById('go-back-button').addEventListener('click', function() {#}
+{#    window.history.back();#}
+{#  });#}
+{#</script>#}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Find the submit button with the "return-button" class
+    var submitButton = document.querySelector('.return-button');
+
+    if (submitButton) {
+      // Add a click event listener to the submit button
+      submitButton.addEventListener('click', function (event) {
+        event.preventDefault(); // Prevent the form from being submitted
+
+        // Use the browser's history to go back to the previous page
+        window.history.back();
+      });
+    }
+  });
+</script>
+
+{% endblock %}

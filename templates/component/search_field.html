@@ -1,0 +1,7 @@
+<div class="col-sm-3">
+    <div class="search_box pull-left">
+        <form action="{% url 'shop-product-urls:search_field_product' %}" method="get">
+            <input type="text" placeholder="جستـجو" name="search" value="{{ request.GET.search }}"/>
+        </form>
+    </div>
+</div>

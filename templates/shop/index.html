@@ -1,0 +1,191 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}صفحه اصلی{% endblock %}
+{% block content %}
+    {% include 'shop/slider.html' with sliders=sliders %}
+    	<section>
+		<div class="container">
+			<div class="row">
+
+				<div class="recommended_items"><!--NewProduct_items-->
+						<h2 class="title text-center">پر بازدید ترین محصولات</h2>
+
+						<div id="recommended-item-carousel" class="carousel slide" data-ride="carousel">
+							<div class="carousel-inner">
+								{% for group in most_visited %}
+									<div class="item {{ forloop.first|yesno:'active,' }}">
+									{% for obj in group %}
+										{% include 'component/solo_product_item.html' with obj=obj %}
+									{% endfor %}
+								    </div>
+								{% endfor %}
+							</div>
+							 <a class="left recommended-item-control" href="#recommended-item-carousel" data-slide="prev">
+								<i class="fa fa-angle-left"></i>
+							  </a>
+							  <a class="right recommended-item-control" href="#recommended-item-carousel" data-slide="next">
+								<i class="fa fa-angle-right"></i>
+							  </a>
+						</div>
+					</div><!--/NewProduct_items-->
+
+				<div class="col-sm-12 padding-right">
+					<div class="features_items"><!--RetailSale_items-->
+						<a href="{% url 'shop-product-urls:product_list' %}"><h2 class="title text-center">جدید ترین محصولات</h2></a>
+						<div id="new-item-carousel" class="carousel slide" data-ride="carousel">
+						<div class="carousel-inner">
+                        {% for group in latest_product %}
+                        	<div class="item {{ forloop.first|yesno:'active,' }}">
+							{% for obj in group %}
+								{% include 'component/latest_product_item.html' with obj=obj %}
+							{% endfor %}
+						</div>
+                        {% endfor %}
+					</div>
+							<a class="left recommended-item-control" href="#new-item-carousel" data-slide="prev">
+								<i class="fa fa-angle-left"></i>
+							  </a>
+							  <a class="right recommended-item-control" href="#new-item-carousel" data-slide="next">
+								<i class="fa fa-angle-right"></i>
+							  </a>
+					</div>
+					</div><!--RetailSale_items-->
+
+                {% comment %}
+					<div class="features_items"><!--WholeSale_items-->
+						<a href="shop.html"><h2 class="title text-center">فـروش عـمده</h2></a>
+						<div id="major-item-carousel" class="carousel slide" data-ride="carousel">
+						<div class="carousel-inner">
+                        {% for _ in '1' %}
+                        	<div class="item active">
+                            {% for _ in '1234' %}
+                            	<div class="col-sm-3">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<img src="{% static 'images/home/product.jpg' %}" alt="" />
+											<h2>2.500.000 R</h2>
+											<p>توضیحات کوتاه محصـول</p>
+											<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>افزودن به سبـد خریـد</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+												<h2>2.500.000 R</h2>
+												<p>توضیحات کوتاه محصـول</p>
+												<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>افزودن به سبـد خریـد</a>
+											</div>
+										</div>
+								</div>
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li>
+											<a href="#">
+												<i class="fa fa-plus-square"></i>لیست علاقه مندی ها
+											</a>
+										</li>
+										<li><a href="#"><i class="fa fa-plus-square"></i>مقایسه</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+                            {% endfor %}
+
+
+						</div>
+                            <div class="item">
+                            {% for _ in '1234' %}
+                            	<div class="col-sm-3">
+							<div class="product-image-wrapper">
+								<div class="single-products">
+										<div class="productinfo text-center">
+											<img src="{% static 'images/home/product.jpg' %}" alt="" />
+											<h2>2.500.000 R</h2>
+											<p>توضیحات کوتاه محصـول</p>
+											<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>افزودن به سبـد خریـد</a>
+										</div>
+										<div class="product-overlay">
+											<div class="overlay-content">
+												<h2>2.500.000 R</h2>
+												<p>توضیحات کوتاه محصـول</p>
+												<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>افزودن به سبـد خریـد</a>
+											</div>
+										</div>
+								</div>
+								<div class="choose">
+									<ul class="nav nav-pills nav-justified">
+										<li>
+											<a href="#">
+												<i class="fa fa-plus-square"></i>لیست علاقه مندی ها
+											</a>
+										</li>
+										<li><a href="#"><i class="fa fa-plus-square"></i>مقایسه</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+                            {% endfor %}
+
+
+						</div>
+                        {% endfor %}
+					</div>
+							<a class="left recommended-item-control" href="#major-item-carousel" data-slide="prev">
+								<i class="fa fa-angle-left"></i>
+							  </a>
+							  <a class="right recommended-item-control" href="#major-item-carousel" data-slide="next">
+								<i class="fa fa-angle-right"></i>
+							  </a>
+					</div>
+					</div><!--WholeSale_items-->
+                {% endcomment %}
+
+					<div class="category-tab"><!--category-tab-->
+						<div class="col-sm-12">
+							<ul class="nav nav-tabs">
+                                {% for category in categories %}
+								    <li class="{{ forloop.first|yesno:'active,' }}"><a href="#Tab_00{{ forloop.counter }}" data-toggle="tab">{{ category.group }}</a></li>
+                                {% endfor %}
+                            {% comment %}
+								<li><a href="#Tab_002" data-toggle="tab">گـروه محصولات 2</a></li>
+								<li><a href="#Tab_003" data-toggle="tab">گـروه محصولات 3</a></li>
+								<li><a href="#Tab_004" data-toggle="tab">گـروه محصولات 4</a></li>
+								<li><a href="#Tab_005" data-toggle="tab">گـروه محصولات 5</a></li>
+							{% endcomment %}
+							</ul>
+						</div>
+						<div class="tab-content">
+                            {% for category in categories %}
+                            	<div class="tab-pane fade {{ forloop.first|yesno:'active in,' }}" id="Tab_00{{ forloop.counter }}" >
+                                {% for group in category.products %}
+                                        {% for product in group %}
+                                            {% include 'component/product_item_for_category_tab.html' with product=product %}
+                                        {% endfor %}
+
+
+                                    {% comment %}
+                                	<div class="col-sm-3">
+									<div class="product-image-wrapper">
+										<div class="single-products">
+											<div class="productinfo text-center">
+												<img src="{{ product.image.url }}" alt="{{ product.title }}" />
+												<h2>{{ product.price }} تومان</h2>
+												<p>{{ product.description|truncatewords:5 }}</p>
+												<a href="{{ product.get_absolute_url }}" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>افزودن به سبـد خریـد</a>
+											</div>
+
+										</div>
+									</div>
+								</div>
+								    {% endcomment %}
+                                {% endfor %}
+							</div>
+                            {% endfor %}
+						</div>
+					</div><!--/category-tab-->
+
+				</div>
+
+			</div>
+		</div>
+	</section>
+{% endblock %}

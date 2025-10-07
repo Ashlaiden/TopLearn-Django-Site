@@ -1,0 +1,201 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+{% load custom_filters %}
+{% block head %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+{% block title %}cart{% endblock %}
+{% block content %}
+	<section id="cart_items">
+		<div class="container">
+			<div class="breadcrumbs">
+				<ol class="breadcrumb">
+				  <li><a href="{% url 'shop-urls:home' %}">خانـه</a></li>
+				  <li class="active">پرداخت</li>
+				</ol>
+			</div><!--/breadcrums-->
+			<div class="table-responsive cart_info">
+				<table class="table table-condensed">
+					<thead>
+						<tr class="cart_menu">
+							<td class="image">کـالا</td>
+							<td class="description"></td>
+							<td class="price">قیمت</td>
+							<td class="quantity">تعـداد</td>
+							<td class="total">مجمـوع</td>
+							<td></td>
+						</tr>
+					</thead>
+					<tbody>
+                        {% for order in orders %}
+                        <tr>
+							<td class="cart_product">
+								<a href="{{ order.product.get_absolute_url }}"><img src="{{ order.product.image.url }}" width="100" height="100" alt="{{ order.product.title|truncatewords:5 }}"></a>
+							</td>
+							<td class="cart_description">
+								<h4><a href="{{ order.product.get_absolute_url }}">{{ order.product.title|truncatewords:3 }}</a></h4>
+								<p>شناسـه : {{ order.product.id }}</p>
+							</td>
+							<td class="cart_price">
+								<p>{{ order.price }} تومان</p>
+							</td>
+							<td class="cart_quantity">
+								<div style="display: flex; justify-content: center; align-items: center" class="cart_quantity_button">
+                                    {% if order.count == 1 %}
+                                    <form class="ajax-form" method="post" action="{% url 'shop-order-urls:remove_from_order_detail' %}">
+                                        {% csrf_token %}
+                                        <input name="order_id" type="hidden" value="{{ obj.id }}">
+                                        <button type="submit" class="btn disabled cart return-button-"> - </button>
+                                    </form>
+                                    {% else %}
+                                        <form class="ajax-form" method="post" action="{% url 'shop-order-urls:remove_from_order_detail' %}">
+                                        {% csrf_token %}
+                                        <input name="order_id" type="hidden" value="{{ order.id }}">
+                                        <button type="submit" class="btn btn-default cart return-button-"> - </button>
+                                    </form>
+                                    {% endif %}
+                                    <h4 style="border: 1px solid grey; border-radius: 10px;padding: 10px 20px; margin-right: 20px; margin-bottom: 20px" class="cart_quantity_input">{{ order.count }}</h4>
+                                    <form class="ajax-form" method="post" action="{% url 'shop-order-urls:add_to_order_detail' %}">
+                                        {% csrf_token %}
+                                        <input name="order_id" type="hidden" value="{{ order.id }}">
+                                        <button type="submit" class="btn btn-default cart return-button-"> + </button>
+                                    </form>
+								</div>
+							</td>
+							<td class="cart_total">
+								<p class="cart_total_price">{{ order.price|multiply:order.count }} تومان</p>
+							</td>
+							<td class="cart_delete">
+                                <form class="ajax-form" method="post" action="{% url 'shop-order-urls:remove_order_detail' %}">
+                                    {% csrf_token %}
+                                    <input name="order_id" type="hidden" value="{{ order.id }}">
+                                    <button type="submit" class="cart_quantity_delete" href=""><i style="color: #ff5f5f" class="fa fa-times"></i></button>
+                                </form>
+							</td>
+						</tr>
+                        {% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section> <!--/#cart_items-->
+
+	<section id="do_action">
+		<div class="container">
+			<div class="heading">
+				<h3>نهایی کردن سفارش یا ادامه خریـد ؟! </h3>
+				<p>در صورتیکـه کوپن خریـد و یا کد تخفیف داریـد میتوانید از آن استفاده نمایید | با استفاده از بخش مربوطه هزینه حمل و نقل خود را محاسبـه نمایید</p>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<div class="chose_area">
+						<ul class="user_option">
+							<li>
+								<h3>استفاده از کوپـن خریـد / کارت تخفیـف :</h3>
+							</li>
+							<li class="single_field zip-field">
+								<input type="text" placeholder="کد تخفیف خود را وارد نمایید ...">
+							</li>
+							<li>
+								<a class="btn btn-default update" href="">بررسی و اعمال</a>
+							</li>
+						</ul>
+
+						<ul class="user_info">
+							<h3>محاسبـه هزینـه حمل و نقل</h3>
+                            <li>
+                                <h4>
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    هزینه ارسال بر مبنای هزینه اداره پست می باشد و بر مبنای محل سکونت شما می تواند متغیر باشد
+                                </h4>
+                            </li>
+                            {% comment %}
+							<li class="single_field">
+								<label>استان :</label>
+								<select>
+									<option>تهـران</option>
+									<option>اصفهان</option>
+									<option>آذربایجان غربـی</option>
+									<option>آذربایجان شرقـی</option>
+								</select>
+
+							</li>
+							<li class="single_field">
+								<label>شهر / منطقه</label>
+								<select>
+									<option>تهران</option>
+									<option>اصفهان</option>
+									<option>خـوی</option>
+									<option>تبریـز</option>
+								</select>
+
+							</li>
+							<li class="single_field zip-field">
+								<label>کد پستی :</label>
+								<input type="text">
+							</li>
+                            {% endcomment %}
+						</ul>
+{#						<a class="btn btn-default update" href="">محاسبـه هزینـه حمل و نقـل</a>#}
+					</div>
+				</div>
+				<div class="col-sm-6">
+					<div class="total_area">
+						<ul>
+							<li>مجمـوع سبـد خریـد <span>{{ total_orders_price }} تومان</span></li>
+							<li>مالیـات (9%) <span>{{ tax }} تومان</span></li>
+							<li>تخفیف <span>0 تومان</span></li>
+							<li>مجمـوع <span>{{ total_price }} تومان</span></li>
+						</ul>
+							<a class="btn btn-default update" href="{% url 'shop-order-urls:order_cart' %}">به روز رسانی سبـد خریـد </a>
+							<a class="btn btn-default check_out" href="checkout.html">پرداخت</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section><!--/#do_action-->
+
+
+{% endblock %}
+{% block script %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.ajax-form').on('submit', function(event) {
+            event.preventDefault();
+
+            var $form = $(this);
+
+            $.ajax({
+                type: 'POST',
+                url: $form.attr('action'),
+                data: $form.serialize(),
+                success: function(data) {
+                    // Handle the success response for the specific form
+                    alert(data.message);
+                },
+                error: function() {
+                    // Handle the error response for the specific form
+                    alert('An error occurred');
+                }
+            });
+        });
+    });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Find the submit button with the "return-button" class
+    var submitButton = document.querySelector('.return-button');
+
+    if (submitButton) {
+      // Add a click event listener to the submit button
+      submitButton.addEventListener('click', function (event) {
+        event.preventDefault(); // Prevent the form from being submitted
+
+        // Use the browser's history to go back to the previous page
+        window.history.back();
+      });
+    }
+  });
+</script>
+{% endblock %}

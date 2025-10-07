@@ -1,0 +1,42 @@
+{% load static %}
+	<section id="slider"><!--slider-->
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12">
+					<div id="slider-carousel" class="carousel slide" data-ride="carousel">
+						<ol class="carousel-indicators">
+							<li data-target="#slider-carousel" data-slide-to="0" class="active"></li>
+							<li data-target="#slider-carousel" data-slide-to="1"></li>
+						</ol>
+
+						<div class="carousel-inner">
+                            {% for slider in sliders %}
+                            	<div class="item {{ forloop.first|yesno:'active,' }}">
+								<div class="col-sm-6">
+									<h2><span>{{ slider.title }}</span></h2>
+									<p>{{ slider.description }}</p>
+									<a href="{{ slider.link }}" target="_blank"><button type="button" class="btn btn-default get">اطلاعات بیشتر</button></a>
+								</div>
+								<div class="col-sm-6">
+									<img style="max-width: 100%" src="{{ slider.image.url }}" class="girl img-responsive" alt="{{ slider.title }}" />
+								</div>
+							</div>
+                            {% endfor %}
+
+
+
+
+						</div>
+
+						<a href="#slider-carousel" class="left control-carousel hidden-xs" data-slide="prev">
+							<i class="fa fa-angle-left"></i>
+						</a>
+						<a href="#slider-carousel" class="right control-carousel hidden-xs" data-slide="next">
+							<i class="fa fa-angle-right"></i>
+						</a>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</section><!--/slider-->

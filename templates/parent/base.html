@@ -1,0 +1,17 @@
+{% load render_partial %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}{% endblock %} | فروشگاه کارزیبا</title>
+    {% include 'parent/head.html' %}
+    {% block head %}{% endblock %}
+</head><!--/head-->
+
+<body>
+    {% render_partial 'header_partial' %}
+    {% block content %}{% endblock %}
+    {% render_partial 'footer_partial' %}
+    {% render_partial 'script_partial' %}
+    {% block script %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends 'parent/base.html' %}
+{% block title %}ثبت نام{% endblock %}
+{% block content %}
+    <div class="container">
+		<section id="form"><!--form-->
+			<div class="row">
+				<div class="col-sm-8 col-sm-offset-2">
+					<div class="signup-form"><!--sign up form-->
+						<h2 class="text-center">ثبت نام</h2>
+						<form method="post" action="#">
+                            {% csrf_token %}
+							<input type="text" name="first_name" placeholder="نام"/>
+                            {% for error in form.first_name.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+							<input type="text" name="last_name" placeholder="نام خانوادگی"/>
+                            {% for error in form.last_name.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+                            <input type="text" name="user_name" placeholder="نام کاربـری"/>
+                            {% for error in form.user_name.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+							<input type="email" name="email_address" placeholder="آدرس ایمیـل"/>
+                            {% for error in form.email_address.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+							<input type="password" name="passwd" placeholder="رمـز عبـور"/>
+                            {% for error in form.passwd.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+							<input type="password" name="passwd_confirm" placeholder="تکرار رمـز عبـور"/>
+                            {% for error in form.confirm_passwd.errors %}
+                                <h4 class="text-danger">{{ error }}</h4>
+                            {% endfor %}
+							<button type="submit" class="btn btn-default">ثبت نام</button>
+						</form>
+                        <h2 class="text-center">قبلا ثبت نام کرده اید؟ <a href="/login">ورود</a></h2>
+					</div><!--/sign up form-->
+				</div>
+			</div>
+		</section>
+	</div>
+	<!--/form-->
+{% endblock %}
